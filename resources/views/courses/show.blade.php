@@ -1,10 +1,8 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
+@section('title', 'Course Details')
+
+@section('content')
 
     <h1>Course Details</h1>
 
@@ -32,5 +30,4 @@
 
     <a href="{{ route('courses.index') }}">Back to Courses</a>
 
-</body>
-</html>
+@endsection

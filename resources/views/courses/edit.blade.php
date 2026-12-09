@@ -1,12 +1,12 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Course</title>
-</head>
-<body>
+@section('title', 'Edit Course')
+
+@section('content')
 
     <h1>Edit Course Details</h1>
+    
+    @include('partials.errors')
 
     <form action="{{ route('courses.update', $course->id) }}" method="POST">
 
@@ -54,5 +54,5 @@
 
     <a href="{{ route('courses.index') }}">Back to Courses</a>
 
-</body>
-</html>
+@endsection
+

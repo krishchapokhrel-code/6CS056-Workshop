@@ -1,10 +1,9 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Management System</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Course Management')
+
+@section('content')
 
     <h1>Course Management System</h1>
 
@@ -14,11 +13,7 @@
 
     <br><br>
 
-    @if (session('success'))
-        <p style="color: green;">
-            {{ session('success') }}
-        </p>
-    @endif
+    @include('partials.errors')
 
     <table border="1" cellpadding="10">
         <thead>
@@ -35,7 +30,7 @@
         </thead>
 
         <tbody>
-            @foreach ($courses as $course)
+            @forelse ($courses as $course)
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
@@ -67,13 +62,15 @@
                                 onclick="return confirm('Are you sure you want to delete this course?')">
                                 Delete
                             </button>
-
                         </form>
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="8">No courses found.</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 
-</body>
-</html>
+@endsection

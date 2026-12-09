@@ -1,12 +1,13 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Edit Student')
+
+@section('content')
 
     <h1>Edit Student Details</h1>
+
+    @include('partials.errors')
 
     <form action="{{ route('students.update', $student->id) }}" method="POST">
 
@@ -29,12 +30,12 @@
         <br><br>
 
         <label>Address:</label>
-        <textarea name="address" required>{{ old('address', $student->address) }}</textarea>
+        <textarea name="address">{{ old('address', $student->address) }}</textarea>
         <br><br>
 
         <label>Date of Birth:</label>
         <input type="date" name="date_of_birth"
-            value="{{ old('date_of_birth', $student->date_of_birth) }}" required>
+            value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}">
         <br><br>
 
         <button type="submit">Update Student</button>
@@ -45,5 +46,4 @@
 
     <a href="{{ route('students.index') }}">Back to Students</a>
 
-</body>
-</html>
+@endsection

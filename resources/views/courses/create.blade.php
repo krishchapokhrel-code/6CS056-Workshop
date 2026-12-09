@@ -1,47 +1,35 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add New Course</title>
-</head>
-<body>
+@section('title', 'Add New Course')
+
+@section('content')
 
     <h1>Add New Course</h1>
 
-    {{-- Display validation errors --}}
-    @if ($errors->any())
-        <div style="color: red;">
-            <strong>Please fix the following errors:</strong>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    @include('partials.errors')
 
     <form action="{{ route('courses.store') }}" method="POST">
 
         @csrf
 
         <label>Course Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
+        <input type="text" name="name" value="{{ old('name') }}" required>
         <br><br>
 
         <label>Description:</label>
-        <textarea name="description">{{ old('description') }}</textarea>
+        <textarea name="description" required>{{ old('description') }}</textarea>
         <br><br>
 
         <label>Duration (Weeks):</label>
-        <input type="number" name="duration" value="{{ old('duration') }}">
+        <input type="number" name="duration" value="{{ old('duration') }}" min="1" required>
         <br><br>
 
         <label>Fee:</label>
-        <input type="number" step="0.01" name="fee" value="{{ old('fee') }}">
+        <input type="number" step="0.01" name="fee" value="{{ old('fee') }}" min="0" required>
         <br><br>
 
         <label>Difficulty:</label>
-        <select name="difficulty">
+        <select name="difficulty" required>
             <option value="">Select Difficulty</option>
             <option value="Easy" {{ old('difficulty') == 'Easy' ? 'selected' : '' }}>Easy</option>
             <option value="Medium" {{ old('difficulty') == 'Medium' ? 'selected' : '' }}>Medium</option>
@@ -63,5 +51,4 @@
 
     <a href="{{ route('courses.index') }}">Back to Courses</a>
 
-</body>
-</html>
+@endsection
