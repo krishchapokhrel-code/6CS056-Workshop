@@ -15,12 +15,22 @@
         nav {
             background-color: #333;
             padding: 15px;
+            display: flex;
+            justify-content: space-between;
         }
 
         nav a {
             color: white;
             text-decoration: none;
             margin-right: 20px;
+        }
+
+        nav button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
         }
 
         .container {
@@ -42,8 +52,33 @@
 <body>
 
     <nav>
-        <a href="{{ route('students.index') }}">Students</a>
-        <a href="{{ route('courses.index') }}">Courses</a>
+        <div>
+            <a href="{{ url('/') }}">Home</a>
+
+            @auth
+                <a href="{{ route('students.index') }}">Students</a>
+                <a href="{{ route('courses.index') }}">Courses</a>
+            @endauth
+        </div>
+
+        <div>
+            @guest
+                <a href="{{ route('login') }}">Login</a>
+                <a href="{{ route('register') }}">Register</a>
+            @endguest
+
+            @auth
+                <span style="color:white; margin-right:15px;">
+                    Welcome, {{ auth()->user()->name }}
+                    ({{ auth()->user()->role }})
+                </span>
+
+                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            @endauth
+        </div>
     </nav>
 
     <div class="container">
